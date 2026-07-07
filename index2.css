@@ -1,0 +1,130 @@
+:root {
+    --forest: #2d4631;
+    --bone: #f9f7f2;
+    --slate: #4a5568;
+    --gold: #c5a059;
+    --brown: #6d5440;
+    --cream: #f4efe9;
+}
+
+/* CORRECCIÓN GLOBAL: Asegura que el padding no aumente el tamaño real de los elementos */
+*,
+::before,
+::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bone);
+    color: #2d3748;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.serif {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Control de visibilidad para navegación SPA (Single Page Application) */
+.page {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    flex-grow: 1;
+}
+
+.page.active {
+    display: block;
+    opacity: 1;
+}
+
+/* WCAG: Resaltado de foco para navegación mediante teclado */
+:focus {
+    outline: 3px solid var(--gold) !important;
+    outline-offset: 4px !important;
+}
+
+/* CORRECCIÓN: Contenedor de tarjetas.
+   Cambiamos el ancho fijo estricto por un ancho mínimo y máximo flexible 
+   para que no se aplasten en pantallas medianas.
+*/
+.card-container {
+    perspective: 1500px;
+    height: 480px;
+    /* Incrementado ligeramente para dar más espacio al texto */
+    width: 100%;
+    max-width: 280px;
+    /* Reducido para que quepan mejor las 4 columnas en el Grid */
+    min-width: 240px;
+    /* Evita que la tarjeta se vuelva demasiado estrecha */
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+/* Efecto de hover y foco para volteo de tarjeta */
+.card-container:hover .card-inner,
+.card-container:focus-within .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* CORRECCIÓN: Se reduce el padding de 2.5rem a 1.5rem. 
+   Al haber menos espacio horizontal, un padding muy grande aplastaba el texto hacia el centro.
+*/
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+    /* Ajustado para ganar espacio interior */
+    color: white;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Gradiente frontal para asegurar legibilidad del texto sobre imágenes */
+.card-front {
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    /* Asegura que el frente se renderice correctamente */
+}
+
+.card-front::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0.1) 100%);
+    z-index: 1;
+    /* El gradiente se coloca detrás del texto pero sobre la imagen */
+}
+
+/* CORRECCIÓN: Forzamos a que el texto del frente esté sobre el gradiente negro */
+.card-front h3,
+.card-front p {
+    z-index: 2;
+}
+
+/* Dorso de la tarjeta */
+.card-back {
+    transform: rotateY(180deg);
+    background: var(--forest);
+    border: 2px solid var(--gold);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}

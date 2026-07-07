@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAMELIA | El Arte del Té</title>
+    <!-- Importación de librerías para estilización y accesibilidad visual -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index2.css">
+</head>
+
+<body class="selection:bg-[--gold] selection:text-white">
+
+    <!--#include virtual="header.html"-->
+
+    <!-- Área principal: ARIA-live garantiza que los cambios sean detectados por lectores de pantalla -->
+    <main class="pt-32 px-6 max-w-7xl mx-auto pb-20 flex-grow" aria-live="polite">
+
+        <section id="home" class="page active text-center">
+            <h2 class="serif text-5xl md:text-9xl mb-8">El Arte del Té</h2>
+            <p
+                class="inline-block border border-[--gold] px-6 py-2 text-xs md:text-sm uppercase tracking-widest text-[--gold] mb-8">
+                Filosofía Ancestral
+            </p>
+
+            <div class="block">
+                <button onclick="navigateTo('botanica')"
+                    class="bg-[--gold] text-white serif px-8 py-3 text-lg rounded-sm shadow-md hover:bg-opacity-90 transition-all transform hover:-translate-y-0.5">
+                    Descubrir el Té
+                </button>
+            </div>
+        </section>
+
+        <!-- Sección Variedades: Uso de Grid Responsive -->
+        <section id="Variedades" class="page">
+            <h2 class="serif text-4xl md:text-5xl mb-16 text-center text-[--brown]">Nuestras Variedades</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-10 justify-items-center">
+
+                <!-- Té Blanco -->
+                <div class="card-container" tabindex="0" role="article" aria-label="Té Blanco">
+                    <div class="card-inner">
+                        <div class="card-front" style="background-image: url('imagenes/teblanco.jpg')" role="img"
+                            aria-label="Taza de té blanco">
+                            <h3 class="serif text-4xl font-bold z-10 relative mb-2 text-white">Té Blanco</h3>
+                            <p class="text-white font-medium text-lg z-10 relative opacity-90">La esencia pura.</p>
+                        </div>
+                        <div class="card-back p-8">
+                            <i class="fas fa-seedling text-5xl text-[--gold] mb-6"></i>
+                            <h4 class="serif text-3xl mb-4 text-[--gold]">Té Blanco</h4>
+                            <p class="text-white text-base leading-relaxed">Recogido en brotes tiernos antes de abrirse,
+                                conservando su pureza original.</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Té Verde -->
+                <div class="card-container" tabindex="0" role="article" aria-label="Té Verde">
+                    <div class="card-inner">
+                        <div class="card-front" style="background-image: url('imagenes/teverde.jpg')" role="img"
+                            aria-label="Imagen de hojas de té verde">
+                            <h3 class="serif text-4xl font-bold z-10 relative mb-2 text-white">Té Verde</h3>
+                            <p class="text-white font-medium text-lg z-10 relative opacity-90">Claridad y equilibrio.
+                            </p>
+                        </div>
+                        <div class="card-back p-8">
+                            <i class="fas fa-leaf text-5xl text-[--gold] mb-6"></i>
+                            <h4 class="serif text-3xl mb-4 text-[--gold]">Té Verde</h4>
+                            <p class="text-white text-base leading-relaxed">Hojas tratadas con vapor para capturar su
+                                frescura y color vibrante.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Té Negro -->
+                <div class="card-container" tabindex="0" role="article" aria-label="Té Negro">
+                    <div class="card-inner">
+                        <div class="card-front" style="background-image: url('imagenes/tenegro.jpg')" role="img"
+                            aria-label="Imagen de taza de té negro">
+                            <h3 class="serif text-4xl font-bold z-10 relative mb-2 text-white">Té Negro</h3>
+                            <p class="text-white font-medium text-lg z-10 relative opacity-90">Intenso.</p>
+                        </div>
+                        <div class="card-back p-8">
+                            <i class="fas fa-leaf text-5xl text-[--gold] mb-6"></i>
+                            <h4 class="serif text-3xl mb-4 text-[--gold]">Té Negro</h4>
+                            <p class="text-white text-base leading-relaxed">Proviene de la oxidación de las hojas de té
+                                verde.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Té Oloong -->
+                <div class="card-container" tabindex="0" role="article" aria-label="Té Oloong">
+                    <div class="card-inner">
+                        <div class="card-front" style="background-image: url('imagenes/teoloong.jpg')" role="img"
+                            aria-label="Imagen de taza de té Oloong">
+                            <h3 class="serif text-4xl font-bold z-10 relative mb-2 text-white">Té Oloong</h3>
+                            <p class="text-white font-medium text-lg z-10 relative opacity-90">Digestivo y depurativo.
+                            </p>
+                        </div>
+                        <div class="card-back p-8">
+                            <i class="fas fa-leaf text-5xl text-[--gold] mb-6"></i>
+                            <h4 class="serif text-3xl mb-4 text-[--gold]">Té Oloong</h4>
+                            <p class="text-white text-base leading-relaxed">Elaboración única, que combina
+                                características del té verde y el té negro.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secciones adicionales con diseño responsivo -->
+        <section id="ritual" class="page max-w-5xl mx-auto">
+            <h2 class="serif text-4xl md:text-5xl mb-12 text-center text-[--brown]">El Ritual del Presente</h2>
+            <!-- Layout de dos columnas que apilan en dispositivos móviles -->
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="shadow-2xl rounded-lg overflow-hidden h-64 md:h-96">
+                    <video autoplay loop muted playsinline class="w-full h-full object-cover">
+                        <source src="imagenes/video.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="bg-white p-8 border-l-4 border-[--gold] shadow-lg">
+                    <h3 class="serif text-2xl md:text-3xl mb-6 text-[--forest]">Meditar a través del té</h3>
+                    <p class="text-slate-700 mb-6 italic">"El té no es una bebida, es un acto de conciencia."</p>
+                    <ul class="space-y-4 text-slate-700 text-sm">
+                        <li><i class="fas fa-leaf mr-3 text-[--gold]"></i> Preparar el espacio con intención.</li>
+                        <li><i class="fas fa-leaf mr-3 text-[--gold]"></i> Escuchar el sonido del agua al verter.</li>
+                        <li><i class="fas fa-leaf mr-3 text-[--gold]"></i> Beber con pausa absoluta.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="botanica" class="page max-w-5xl mx-auto">
+            <h2 class="serif text-5xl mb-16 text-center text-[--brown]">La Camelia Sinensis</h2>
+            <div class="grid md:grid-cols-2 gap-12 mb-12">
+                <div class="p-8 border-2 border-[--cream] bg-white text-slate-700">
+                    <h3 class="serif text-2xl mb-4 text-[--forest]">Raíces Históricas</h3>
+                    <p>La leyenda atribuye su descubrimiento al emperador chino Shen Nung en el 2737 a.C. Desde las
+                        montañas de Yunnan, el té se convirtió en una moneda de cambio y pilar espiritual.</p>
+                </div>
+                <div class="p-8 bg-[--forest] text-white">
+                    <h3 class="serif text-2xl mb-4 text-[--gold]">Beneficios</h3>
+                    <p>Antioxidantes, polifenoles y teanina: una tríada perfecta que promueve la longevidad y el
+                        equilibrio interior.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <figure class="group relative overflow-hidden rounded-xl h-80">
+                    <img src="imagenes/camelia.jpg" alt="Plantaciones de Camelia Sinensis"
+                        class="w-full h-full object-cover">
+                    <figcaption
+                        class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white font-bold tracking-widest uppercase">
+                        Cosecha Selecta</figcaption>
+                </figure>
+                <figure class="group relative overflow-hidden rounded-xl h-80">
+                    <img src="imagenes/mujerte.jpg" alt="Mujer bebiendo té" class="w-full h-full object-cover">
+                    <figcaption
+                        class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white font-bold tracking-widest uppercase">
+                        Frescura Natural</figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Función de navegación eficiente para SPA
+        function navigateTo(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+    <!--#include virtual="footer.html"-->
+</body>
+
+</html>
